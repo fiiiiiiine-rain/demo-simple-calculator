@@ -1,22 +1,45 @@
+import random
 import customtkinter as ctk
 
 class CalculatorView(ctk.CTk):
     def __init__(self):
         super().__init__()
-        self.controller = None # 初始化时控制器为空，稍后注入
-        self.buttons = {}      # 存储按钮对象
-        self.base_buttons = {} # 存储进制切换按钮
+        self.controller = None
+        self.buttons = {}
+        self.base_buttons = {}
 
         # --- 窗口基础设置 ---
         self.title("简易计算器")
-        self.geometry("340x520")
+        self.geometry("340x560")
         self.resizable(False, False)
+        self.configure(fg_color="white")
+
+        # --- 顶部装饰 ---
+        self.decor_frame = ctk.CTkFrame(self, fg_color="transparent")
+        self.decor_frame.pack(side="top", fill="x", pady=(5, 0))
+        
+        self.stickers = ["🐚", "🌸", "🧀", "🎀", "💜", "🐱", "🌺", "🦋"]
+        for sticker in self.stickers:
+            label = ctk.CTkLabel(self.decor_frame, text=sticker, font=("Arial", 22))
+            label.pack(side="left", padx=10)
+
+        # --- 背景装饰 ---
+        self.bg_stickers = []
+        bg_items = ["🐚", "💜", "🎀", "🦋", "🌸", "🧀", "🐱", "✨", "🍓", "🫧", "🌺", "🍄", "🪴", "💐", "🌼", "🪻", "🫐", "🍇", "💄", "👛", "🪭", "🎀", "🌸", "💮", "🌻", "🥀", "🌷", "🏵️", "💝", "🧸", "🎁", "🎈", "🎉", "🎊", "⭐", "🌟", "💫", "🔮", "🧁", "🍩", "🍪", "🧁", "🍭", "🍬", "🍫", "🍡", "🧧", "📎", "🖊️", "🖌️", "📏", "📐", "✂️", "🗑️", "📁", "📂", "🗂️", "📅", "📆", "🗒️", "🗓️", "📇", "📈", "📉", "📊", "📋", "📌", "📍", "📎", "🖇️", "📏", "📐", "✂️", "🔗", "⛓️", "🧰", "🧲", "📡", "🔋", "🔌", "💡", "🔦", "🕯️", "🪔", "🧯", "🛒", "💳", "💰", "💵", "💴", "💶", "💷", "🪙", "💸", "💳", "🎰", "🎱", "🎳", "🎮", "🎲", "🧩", "🧸", "🎪", "🎭", "🎨", "🎬", "🎤", "🎧", "🎼", "🎹", "🥁", "🎷", "🎺", "🎸", "🪕", "🎻", "🎲", "♟️", "🎯", "🎳"]
+        for i, item in enumerate(bg_items * 6):
+            label = ctk.CTkLabel(self, text=item, font=("Arial", random.randint(10, 32)), text_color="#e8daef")
+            x_pos = random.randint(5, 310)
+            y_pos = random.randint(70, 530)
+            label.place(x=x_pos, y=y_pos)
+            self.bg_stickers.append(label)
 
         # --- 1. 顶部模式切换 ---
         self.mode_segment = ctk.CTkSegmentedButton(
             self, 
             values=["标准模式", "程序员", "时间"], 
-            command=self.on_mode_segment_click
+            command=self.on_mode_segment_click,
+            selected_color="#9b59b6",
+            selected_hover_color="#8e44ad"
         )
         self.mode_segment.pack(pady=(10, 5))
         self.mode_segment.set("标准模式")
@@ -88,9 +111,9 @@ class CalculatorView(ctk.CTk):
                 height=24,
                 font=("Inter", 12, "bold"),
                 anchor="w",
-                fg_color="transparent",
-                text_color=("gray20", "gray80"),
-                hover_color=("#dfe4ea", "#2f3542"),
+                fg_color="#d5f5e3",
+                text_color="#1e8449",
+                hover_color="#abebc6",
                 command=lambda b=base: self.controller.handle_base_change(b) if self.controller else None
             )
             btn.pack(fill="x", pady=1)
@@ -99,12 +122,12 @@ class CalculatorView(ctk.CTk):
     def update_base_selection(self, active_base):
         """高亮当前选中的进制按钮"""
         colors = {
-            "active": ("#48dbfb", "#0984e3"),
-            "inactive": "transparent"
+            "active": ("#27ae60", "#1e8449"),
+            "inactive": "#d5f5e3"
         }
         text_colors = {
             "active": "white",
-            "inactive": ("gray20", "gray80")
+            "inactive": "#1e8449"
         }
         for base, btn in self.base_buttons.items():
             if base == active_base:
@@ -160,17 +183,17 @@ class CalculatorView(ctk.CTk):
         self.set_base_frame_visibility(True)
         self.clear_button_frame()
         buttons = [
-            ("A", 0, 0, "hex", 1), ("<<", 0, 1, "action"), (">>", 0, 2, "action"),
+            ("A", 0, 0, "normal", 1), ("<<", 0, 1, "action"), (">>", 0, 2, "action"),
             ("CLEAR", 0, 3, "danger"), ("Backspace", 0, 4, "action"),
-            ("B", 1, 0, "hex", 1), ("(", 1, 1, "normal"), (")", 1, 2, "normal"),
+            ("B", 1, 0, "normal", 1), ("(", 1, 1, "normal"), (")", 1, 2, "normal"),
             ("%", 1, 3, "action"), ("÷", 1, 4, "action"),
-            ("C", 2, 0, "hex", 1), ("7", 2, 1, "normal"), ("8", 2, 2, "normal"),
+            ("C", 2, 0, "normal", 1), ("7", 2, 1, "normal"), ("8", 2, 2, "normal"),
             ("9", 2, 3, "normal"), ("×", 2, 4, "action"),
-            ("D", 3, 0, "hex", 1), ("4", 3, 1, "normal"), ("5", 3, 2, "normal"),
+            ("D", 3, 0, "normal", 1), ("4", 3, 1, "normal"), ("5", 3, 2, "normal"),
             ("6", 3, 3, "normal"), ("−", 3, 4, "action"),
-            ("E", 4, 0, "hex", 1), ("1", 4, 1, "normal"), ("2", 4, 2, "normal"),
+            ("E", 4, 0, "normal", 1), ("1", 4, 1, "normal"), ("2", 4, 2, "normal"),
             ("3", 4, 3, "normal"), ("+", 4, 4, "action"),
-            ("F", 5, 0, "hex", 1), ("+/-", 5, 1, "action"), ("0", 5, 2, "normal"),
+            ("F", 5, 0, "normal", 1), ("+/-", 5, 1, "action"), ("0", 5, 2, "normal"),
             (".", 5, 3, "normal"), ("=", 5, 4, "success"),
         ]
         self._create_grid(buttons, cols=5)
@@ -180,11 +203,11 @@ class CalculatorView(ctk.CTk):
         self.set_base_frame_visibility(False)
         self.clear_button_frame()
         buttons = [
-            ('CLEAR', 0, 0, "danger"), ('Backspace', 0, 1, "action", 2), ('=', 0, 3, "success"),
+            ('CLEAR', 0, 0, "danger"), ('Backspace', 0, 1, "action"), ('-', 0, 2, "action"), ('=', 0, 3, "success"),
             ('1', 1, 0, "normal"), ('2', 1, 1, "normal"), ('3', 1, 2, "normal"), ('h', 1, 3, "time"),
             ('4', 2, 0, "normal"), ('5', 2, 1, "normal"), ('6', 2, 2, "normal"), ('m', 2, 3, "time"),
-            ('7', 3, 0, "normal"), ('8', 3, 1, "normal"), ('9', 3, 2, "normal"), ('.', 3, 3, "normal"),
-            ('0', 4, 0, "normal", 3)
+            ('7', 3, 0, "normal"), ('8', 3, 1, "normal"), ('9', 3, 2, "normal"), ('+', 3, 3, "action"),
+            ('0', 4, 0, "normal", 3), ('.', 4, 3, "normal")
         ]
         self._create_grid(buttons, cols=4)
 
@@ -206,14 +229,24 @@ class CalculatorView(ctk.CTk):
 
     def create_button(self, text, row, col, colspan, style, state="normal"):
         colors = {
-            "danger": ("#FF6B6B", "#EE5253"),
-            "action": ("#54a0ff", "#2e86de"),
-            "success": ("#1dd1a1", "#10ac84"),
-            "normal": ("#576574", "#222f3e"),
-            "hex":    ("#a5b1c2", "#4b6584"),
-            "time":   ("#f368e0", "#d946ef"),
-            "info":   ("#48dbfb", "#0984e3")
+            "danger": ("#c39bd3", "#8e44ad"),
+            "action": ("#c39bd3", "#8e44ad"),
+            "success": ("#c39bd3", "#8e44ad"),
+            "normal": ("#d2b4de", "#9b59b6"),
+            "hex":    ("#82e0aa", "#27ae60"),
+            "time":   ("#c39bd3", "#8e44ad"),
+            "info":   ("#c39bd3", "#8e44ad")
         }
+        hover_colors = {
+            "danger": "#c39bd3",
+            "action": "#c39bd3",
+            "success": "#c39bd3",
+            "normal": "#d2b4de",
+            "hex":    "#82e0aa",
+            "time":   "#c39bd3",
+            "info":   "#c39bd3"
+        }
+
         display_text = "C" if text == "CLEAR" else "⌫" if text == "Backspace" else text
 
         btn = ctk.CTkButton(
@@ -222,8 +255,18 @@ class CalculatorView(ctk.CTk):
             corner_radius=8,
             font=("Inter", 18, "bold"),
             fg_color=colors.get(style, colors["normal"]),
-            state=state,
-            command=lambda t=text: self.controller.handle_button_click(t) if self.controller else None
+            hover_color=hover_colors.get(style, hover_colors["normal"]),
+            state=state
         )
+
+        original_color = colors.get(style, colors["normal"])
+
+        def on_click(t=text, b=btn, orig=original_color):
+            if self.controller:
+                self.controller.handle_button_click(t)
+            b.configure(fg_color="#9b59b6")
+            b.after(80, lambda: b.configure(fg_color=orig))
+
+        btn.configure(command=on_click)
         btn.grid(row=row, column=col, columnspan=colspan, padx=3, pady=3, sticky="nsew")
         self.buttons[text] = btn
