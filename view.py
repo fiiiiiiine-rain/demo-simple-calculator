@@ -252,10 +252,12 @@ class CalculatorView(ctk.CTk):
         btn = ctk.CTkButton(
             self.button_frame,
             text=display_text,
-            corner_radius=8,
+            corner_radius=20,
             font=("Inter", 18, "bold"),
             fg_color=colors.get(style, colors["normal"]),
             hover_color=hover_colors.get(style, hover_colors["normal"]),
+            border_width=2,
+            border_color=("#9b59b6", "#8e44ad"),
             state=state
         )
 
