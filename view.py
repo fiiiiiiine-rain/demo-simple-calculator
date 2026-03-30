@@ -4,9 +4,9 @@ import customtkinter as ctk
 class CalculatorView(ctk.CTk):
     def __init__(self):
         super().__init__()
-        self.controller = None
-        self.buttons = {}
-        self.base_buttons = {}
+        self.controller = None # 初始化时控制器为空，稍后注入
+        self.buttons = {}      # 存储按钮对象
+        self.base_buttons = {} # 存储进制切换按钮
 
         # --- 窗口基础设置 ---
         self.title("简易计算器")
