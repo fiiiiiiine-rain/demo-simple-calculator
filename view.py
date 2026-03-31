@@ -72,6 +72,7 @@ class CalculatorView(ctk.CTk):
 
         # 初始加载标准按钮
         self.setup_standard_buttons()
+        self.protocol("WM_DELETE_WINDOW", self.on_close)
 
     def set_controller(self, controller):
         """注入控制器"""
@@ -272,3 +273,11 @@ class CalculatorView(ctk.CTk):
         btn.configure(command=on_click)
         btn.grid(row=row, column=col, columnspan=colspan, padx=3, pady=3, sticky="nsew")
         self.buttons[text] = btn
+         def on_close(self):
+        # 销毁所有背景表情贴纸，释放GUI资源
+        for sticker in self.bg_stickers:
+            sticker.destroy()
+        # 清空列表，彻底释放内存引用
+        self.bg_stickers.clear()
+        # 真正关闭计算器窗口
+        self.destroy()
