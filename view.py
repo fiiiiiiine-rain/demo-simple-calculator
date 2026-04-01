@@ -273,7 +273,8 @@ class CalculatorView(ctk.CTk):
         btn.configure(command=on_click)
         btn.grid(row=row, column=col, columnspan=colspan, padx=3, pady=3, sticky="nsew")
         self.buttons[text] = btn
-         def on_close(self):
+
+    def on_close(self):
         # 销毁所有背景表情贴纸，释放GUI资源
         for sticker in self.bg_stickers:
             sticker.destroy()
